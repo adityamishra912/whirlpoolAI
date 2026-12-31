@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function owns(uid){return signedIn() && request.auth.uid == uid;}
+  match /users/{uid}{
+   allow read: if owns(uid);
+   allow create: if owns(uid) && request.resource.data.id == uid && request.resource.data.Platform == "WHIRLPOOL" && request.resource.data.Email == request.auth.token.email;
+   allow update: if owns(uid) && request.resource.data.id == resource.data.id && request.resource.data.Platform == "WHIRLPOOL";
+   allow delete: if false;
+  }
+  match /models/{id}{allow read: if signedIn() && resource.data.Enabled == true;allow write: if false;}
+  match /chats/{id}{allow create: if signedIn() && request.resource.data.uid == request.auth.uid;allow read,update,delete: if signedIn() && resource.data.uid == request.auth.uid;}
+  match /chatHistory/{id}{allow create: if signedIn() && request.resource.data.uid == request.auth.uid && exists(/databases/$(database)/documents/chats/$(request.resource.data.chatId)) && get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.uid == request.auth.uid;allow read,delete: if signedIn() && resource.data.uid == request.auth.uid;allow update: if false;}
+ }
+}
