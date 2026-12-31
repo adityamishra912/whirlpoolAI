@@ -1,0 +1,8 @@
+{
+  "id": "qwen-3.5-2b",
+  "Name": "Qwen 3.5 2B",
+  "Mid": "Qwen/Qwen3.5-2B",
+  "Tools": [],
+  "Provider": "Hugging Face",
+  "Enabled": true
+}
