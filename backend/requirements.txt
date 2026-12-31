@@ -1,0 +1,7 @@
+
+gradio>=5.0
+spaces
+accelerate
+pillow
+torchvision
+transformers @ git+https://github.com/huggingface/transformers.git@main
